@@ -28,7 +28,9 @@ family-planner/
 │   │   └── SKILL.md
 │   ├── add-source/
 │   │   └── SKILL.md
-│   └── weekend-planner/
+│   ├── weekend-planner/
+│   │   └── SKILL.md
+│   └── log-weekend/
 │       └── SKILL.md
 ├── sources/                      # curated event source list
 │   └── .keep
@@ -323,6 +325,33 @@ Falls back to evergreen activities (parks, trails, venues) if event listings are
 
 ---
 
+### `/log-weekend`
+
+**File:** `skills/log-weekend/SKILL.md`
+
+**Role:** The feedback mechanism. Records what the family actually did on a given weekend and captures a rating for each activity.
+
+**Why it exists:** The `/weekend-planner` skill can collect feedback inline, but having a dedicated logging skill means the user can record a weekend at any time — even if they didn't use the planner that week. It also separates the act of planning from the act of reflecting, which is a more natural workflow. Over time, the history built by `/log-weekend` is the primary signal that makes recommendations more personal and accurate.
+
+**Why conversational, one question at a time?** Logging should feel lightweight — if it feels like filling out a form, people won't do it. A short back-and-forth ("what did you do?" → "how'd it go?" → "anything else?") takes under two minutes and produces richer notes than a structured form would.
+
+**Flow:**
+1. Confirm the weekend date (defaults to most recent past weekend)
+2. Ask what the family did — accepts free-form answers, extracts individual activities
+3. For each activity: collect a thumbs up/down rating and optional notes
+4. Loop until the user has nothing more to add
+
+Appends each entry to `./history/YYYY-MM.md`. Creates the file if it doesn't exist.
+
+```markdown
+## [Activity Name]
+**Date:** YYYY-MM-DD
+**Rating:** 👍 / 👎
+**Notes:** [what made it great, what didn't work, who enjoyed it, would you go back]
+```
+
+---
+
 ## How to Recreate This Project
 
 ```bash
@@ -344,7 +373,7 @@ echo ".DS_Store" > .gitignore
 # (see file contents in this repo)
 
 # 6. Create skill directories and SKILL.md files
-mkdir -p skills/setup skills/add-family-member skills/add-source skills/weekend-planner
+mkdir -p skills/setup skills/add-family-member skills/add-source skills/weekend-planner skills/log-weekend
 # (populate each SKILL.md per the skill definitions above)
 
 # 7. Init git and push

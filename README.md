@@ -17,7 +17,8 @@ family-planner/
 │   ├── setup/                # first-time setup wizard
 │   ├── add-family-member/    # add or update a family member
 │   ├── add-source/           # add event sources or research new ones
-│   └── weekend-planner/      # generate a ranked weekend plan
+│   ├── weekend-planner/      # generate a ranked weekend plan
+│   └── log-weekend/          # record and rate what you did this weekend
 ├── sources/                  # curated event websites and calendars
 └── output/                   # generated weekend plans
 ```
@@ -38,12 +39,13 @@ Run the setup wizard once to create your planner profile, add family members, an
 | `/add-family-member` | Add or update a family member profile |
 | `/add-source` | Add an event source by URL, or have Claude research new ones |
 | `/weekend-planner` | Generate a ranked, personalized weekend activity plan |
+| `/log-weekend` | Record and rate activities from a past weekend |
 
 ## How It Works
 
 1. `/setup` interviews you one question at a time to build your planner profile, family profiles, and source list
 2. `/weekend-planner` reads all profiles, history, and sources — then searches for events and ranks them by family fit
-3. After each weekend, give feedback (thumbs up/down) and it gets written to `/history` to improve future recommendations
+3. After the weekend, run `/log-weekend` to record what you did and rate it — ratings are written to `/history` and improve future recommendations
 
 ## Requirements
 
